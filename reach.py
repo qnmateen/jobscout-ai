@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Reach Copilot — a discovery + engagement + job-tracking assistant built on top
+JobScout AI — a discovery + engagement + job-tracking assistant built on top
 of Agent Reach.
 
 Philosophy (borrowed straight from Agent Reach): this tool does NOT auto-post,
@@ -13,21 +13,21 @@ drafting *suggested* talking points) and leaves the 10% that matters — the
 actual comment / application — as a human, ToS-compliant action you take.
 
 What it does:
-  1. COLLECT   fresh AI-engineering posts, jobs, and discussions from Exa,
-               LinkedIn, Twitter/X and Reddit — via the same upstream tools
-               Agent Reach routes to (mcporter, twitter-cli, opencli/rdt).
-  2. RANK      each item against your profile.json (transparent keyword model).
+  1. COLLECT   fresh AI-engineering jobs + posts from public APIs — Remotive,
+               company Greenhouse boards, and Exa semantic search.
+  2. RANK      each item against your profile.json (transparent keyword +
+               recency model).
   3. TRACK     jobs in a local SQLite tracker with status (new/applied/skipped).
   4. DIGEST    write digest.md (for you) + digest.json (for an agent to draft
                from) and print a summary.
 
 Design notes:
   - Stdlib only. The tool itself never fails to start; individual sources
-    degrade gracefully and tell you how to enable them (same ethos as
-    `agent-reach doctor`).
-  - Source output schemas are volatile (these upstream tools change often), so
-    each adapter parses defensively and falls back to raw text. Verify commands
-    on your machine with `agent-reach doctor --json`.
+    degrade gracefully and report how to enable them.
+  - Read-only by design: it discovers and ranks; it never posts, comments, or
+    connects on your behalf.
+  - Pluggable: add a source in ~30 lines; optional personal sources live in a
+    gitignored ./local and register themselves.
 
 Usage:
     python3 reach.py status                 # which sources are live + how to enable
@@ -400,7 +400,7 @@ def src_exa(profile: dict, queries: list[str]) -> tuple[list[Item], str]:
 def _http_json(url: str, timeout: int = 30):
     """GET JSON from a public API. Returns parsed data or None (never raises)."""
     import urllib.request
-    req = urllib.request.Request(url, headers={"User-Agent": "reach-copilot/1.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "jobscout-ai/1.0"})
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
             return json.loads(r.read().decode("utf-8", "replace"))
@@ -816,7 +816,7 @@ def set_job_note(job_id: int, text: str) -> bool:
 def cmd_status(_args) -> None:
     profile = load_profile()
     st = source_status()
-    print("Reach Copilot — source status\n" + "=" * 40)
+    print("JobScout AI — source status\n" + "=" * 40)
     for name, d in st.items():
         enabled = profile["sources"].get(name, {}).get("enabled", False)
         mark = "✅ ready" if d["ready"] else "○ needs setup"
@@ -863,7 +863,7 @@ def cmd_jobs(args) -> None:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(prog="reach", description="Reach Copilot — discover, rank, track. Never auto-engages.")
+    p = argparse.ArgumentParser(prog="reach", description="JobScout AI — discover, rank, track. Never auto-engages.")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("status", help="Show which sources are live and how to enable the rest")

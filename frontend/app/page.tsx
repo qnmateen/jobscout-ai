@@ -90,7 +90,7 @@ export default function Dashboard() {
     <div className="wrap">
       <header className="top">
         <div className="brand">
-          <h1>👁️ Reach Copilot</h1>
+          <h1>🔎 JobScout AI</h1>
           <p>Discover &amp; rank AI-engineering posts and jobs. You engage — it never auto-posts.</p>
         </div>
         <button className="btn" onClick={runCollection} disabled={running}>
@@ -200,7 +200,7 @@ export default function Dashboard() {
       </div>
 
       <p className="safe">
-        Reach Copilot fetches &amp; ranks only. It never comments, likes, or connects on your
+        JobScout AI fetches &amp; ranks only. It never comments, likes, or connects on your
         behalf — that keeps your account safe. You engage manually.
       </p>
     </div>

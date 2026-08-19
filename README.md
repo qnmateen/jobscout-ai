@@ -1,4 +1,4 @@
-<h1 align="center">🎯 Reach Copilot</h1>
+<h1 align="center">🔎 JobScout AI</h1>
 
 <p align="center"><strong>An AI-job & content discovery dashboard for AI engineers.</strong></p>
 
@@ -19,7 +19,7 @@ engaging, not hunting. It discovers; <strong>you</strong> engage. It never auto-
 ## Why
 
 AI-engineering roles are scattered across dozens of job boards and refresh constantly. Manually
-checking them is a daily grind. Reach Copilot pulls from multiple **public, ToS-friendly APIs**,
+checking them is a daily grind. JobScout AI pulls from multiple **public, ToS-friendly APIs**,
 scores every result against your keywords/differentiators, tags freshness and region, and gives you
 a ranked feed + a clickable job board — updated on demand.
 
@@ -51,7 +51,7 @@ database, and a dashboard.
 ## Quickstart
 
 ```bash
-git clone https://github.com/<you>/reach-copilot && cd reach-copilot
+git clone https://github.com/<you>/jobscout-ai && cd jobscout-ai
 cp profile.example.json profile.json        # edit with your keywords + target titles
 
 # CLI

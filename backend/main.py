@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-Reach Copilot — FastAPI backend.
+JobScout AI — FastAPI backend.
 
 A thin HTTP layer over the SAME logic the CLI uses (reach.py). It adds no new
 business logic — it just exposes run_pipeline / list_jobs / set_job_status over
@@ -8,7 +8,7 @@ REST so the Next.js dashboard can call them. This is the payoff of keeping
 presentation separate from logic: the "backend" here is ~100 lines of routing.
 
 Run:
-    cd reach_copilot/backend
+    cd jobscout-ai/backend
     pip install -r requirements.txt
     uvicorn main:app --reload --port 8000
 """
@@ -26,7 +26,7 @@ from pydantic import BaseModel
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import reach  # noqa: E402
 
-app = FastAPI(title="Reach Copilot API", version="1.0.0")
+app = FastAPI(title="JobScout AI API", version="1.0.0")
 
 # Allow the Next.js dashboard on ANY localhost port (dev.sh uses 3001, but the
 # port varies). Locked to loopback only — this API is personal and local-only,
@@ -47,7 +47,7 @@ class JobUpdate(BaseModel):
 
 @app.get("/api/health")
 def health() -> dict:
-    return {"ok": True, "service": "reach-copilot"}
+    return {"ok": True, "service": "jobscout-ai"}
 
 
 @app.get("/api/status")

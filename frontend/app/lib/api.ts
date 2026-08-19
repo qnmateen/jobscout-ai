@@ -1,4 +1,4 @@
-// Tiny typed client for the Reach Copilot FastAPI backend.
+// Tiny typed client for the JobScout AI FastAPI backend.
 // Override the base URL with NEXT_PUBLIC_API_BASE if you run the API elsewhere.
 
 const BASE = process.env.NEXT_PUBLIC_API_BASE ?? "http://localhost:8000";

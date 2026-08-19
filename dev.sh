@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Start the Reach Copilot web app: FastAPI backend (:8000) + Next.js dashboard (:3001).
+# Start the JobScout AI web app: FastAPI backend (:8000) + Next.js dashboard (:3001).
 # Ctrl-C stops both.  Usage: ./dev.sh
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"

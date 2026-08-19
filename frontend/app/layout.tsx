@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Reach Copilot",
+  title: "JobScout AI",
   description: "Discover, rank, and track AI-engineering posts & jobs. You engage — it never auto-posts.",
 };
 
