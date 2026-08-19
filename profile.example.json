@@ -1,0 +1,63 @@
+{
+  "_comment": "Copy this to profile.json and edit. Keywords drive relevance scoring; differentiators drive the suggested talking points on each result.",
+
+  "name": "Your Name",
+  "location": ["Remote", "Toronto", "London"],
+  "comp_target": "your target range",
+
+  "target_titles": [
+    "AI Engineer",
+    "Applied AI Engineer",
+    "LLM Engineer",
+    "Machine Learning Engineer",
+    "Agent Engineer",
+    "Forward Deployed Engineer"
+  ],
+
+  "keywords": {
+    "high": ["ai agent", "agentic", "llm", "rag", "langgraph", "prompt engineering",
+             "evals", "mcp", "fine-tuning", "applied ai", "openai", "anthropic"],
+    "med": ["next.js", "react", "typescript", "fastapi", "postgres", "vector",
+            "embeddings", "semantic search", "docker", "kubernetes", "production"],
+    "low": ["python", "startup", "founding", "remote", "hiring"]
+  },
+
+  "negative": ["unpaid", "internship", "data entry", "commission only"],
+
+  "differentiators": [
+    "Ship production LLM/agent systems end to end.",
+    "Strong full-stack foundation (TypeScript + Python, cloud/devops).",
+    "Add one or two credibility spikes here (a shipped product, a paper, a domain)."
+  ],
+
+  "queries": [
+    "AI engineer job {location}",
+    "LLM agent engineer job remote",
+    "applied AI engineer role"
+  ],
+
+  "regions": {
+    "Remote": "remote worldwide",
+    "US": "United States San Francisco New York remote",
+    "Europe": "Europe London Berlin Amsterdam remote"
+  },
+
+  "linkedin_titles": ["AI Engineer", "LLM Engineer", "Machine Learning Engineer", "Applied AI Engineer"],
+
+  "engage_topics": [
+    "agentic AI LLM RAG production",
+    "AI agents orchestration",
+    "breaking into applied AI engineering",
+    "hiring AI engineer generative AI"
+  ],
+
+  "ats": {
+    "greenhouse": ["anthropic", "cohere", "scaleai", "databricks", "notion"]
+  },
+
+  "sources": {
+    "exa": {"enabled": true, "results_per_query": 8, "linkedin_focus": false},
+    "remotive": {"enabled": true},
+    "greenhouse": {"enabled": true}
+  }
+}
